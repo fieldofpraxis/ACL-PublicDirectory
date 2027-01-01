@@ -61,3 +61,9 @@ Mobile ≤700px is content-led again, with enlarged 44–52px headline and longe
 
 ### Easing and first-fold content
 Entrance uses the existing --ease-out, rolling phrase exit --ease-in, reordering/accordion/sweep --ease-in-out. Fixed-speed icon spin uses --ease-linear. Ambient cycles and approved cursor physics remain untouched. The shared catalog shows timing/easing combinations. Mobile stats are visible immediately (no entrance opacity gate), with existing count-up preserved.
+
+### Floating navigation rail
+Desktop floating navbar shell derives from --layout-content-width (the same max layout minus two insets as section content); there is no independent 1120px cap. At standard desktop the shared content width is 1144px, while inner padding remains symmetric --navbar-inner-inset (22px plus 1px border). The mobile navbar remains full-width. Mega panel height observes its content during responsive/header width changes. The catalog #brand-foundations specimen uses actual portal markup and the same shared rail.
+
+### Directory category rails (supersedes collapsed filters)
+All directory category groups are single-line native horizontal rails on every width, with fixed Semua and scrollable options. Resources and Articles have one group; Knowledges uses permanently visible Topik and Level rows, with counts, multi-selection and reset. Desktop chevrons appear only for available scroll directions; touch swipes use the same scroll containers. Search suggestions and content grids retain their existing independent behavior.

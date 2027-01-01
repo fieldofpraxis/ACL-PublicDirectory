@@ -34,6 +34,7 @@
   await new Promise((resolve,reject)=>{frame.addEventListener("load",resolve,{once:true});setTimeout(()=>reject(Error("Portal timeout")),8000);frame.src="index.html"});
   await routeReady();capture("Home");
   const w=frame.contentWindow,d=frame.contentDocument;
+  const navHost=document.getElementById("nav-layout-sample"),actualHeader=d.querySelector("#hdr");if(navHost&&actualHeader){const sample=actualHeader.cloneNode(true);sample.classList.add("sc");sample.querySelector("#mp")?.remove();sample.querySelectorAll(".ddp").forEach(x=>x.remove());sample.removeAttribute("id");sample.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));sample.inert=true;navHost.prepend(sample)}
   // Actual selected/hoverable variants appear only at relevant routes/states.
   const nav=d.querySelector(".ddb");if(nav){w.showMp(nav.dataset.k);await delay(400);capture("Mega menu");}
   try{w.closeMenu()}catch{}
@@ -41,7 +42,7 @@
   for(const route of ["resources","knowledges","articles"]){
     w.location.hash=route;await routeReady();capture(route);
     if(route==="knowledges"){const b=d.querySelector(".filter-toggle");if(b){b.click();d.querySelector(".cdi[data-cdt]")?.click();await routeReady();capture("Filter aktif");}}
-    if(route==="resources"){railExample=d.querySelector(".cdg")?.cloneNode(true);d.querySelector(".sk")?.click();await routeReady();capture("Detail dialog");detailExample=d.querySelector("#dlg")?.cloneNode(true);d.querySelector("#dlg")?.close();const rq=d.querySelector("#rq");if(rq){rq.value="tidak-ada-materi-123";rq.dispatchEvent(new w.Event("input",{bubbles:true}));await routeReady();emptyExample=d.querySelector("#rgrid .empty")?.cloneNode(true);rq.value="";rq.dispatchEvent(new w.Event("input",{bubbles:true}))}}
+    if(route==="resources"){railExample=d.querySelector(".facet-row")?.cloneNode(true);d.querySelector(".sk")?.click();await routeReady();capture("Detail dialog");detailExample=d.querySelector("#dlg")?.cloneNode(true);d.querySelector("#dlg")?.close();const rq=d.querySelector("#rq");if(rq){rq.value="tidak-ada-materi-123";rq.dispatchEvent(new w.Event("input",{bubbles:true}));await routeReady();emptyExample=d.querySelector("#rgrid .empty")?.cloneNode(true);rq.value="";rq.dispatchEvent(new w.Event("input",{bubbles:true}))}}
   }
   w.location.hash="search/agent";await routeReady();capture("Hasil pencarian lengkap");
   frame.style.width="390px";frame.style.height="844px";w.location.hash="";await delay(400);capture("Mobile home");
@@ -70,6 +71,6 @@
  const counts={variants:new Set([...seen.values()].map(x=>x.kind)).size,examples:seen.size,missing};
  status.textContent=sourceError?"Gagal membaca portal; jalankan melalui server lokal.":`${counts.variants} varian aktif · ${counts.examples} variasi markup nyata. Tercatat tetapi tidak tampil di portal aktif (legacy/conditional): ${missing.join(", ")||"tidak ada"}.`;
  const emptyHost=document.getElementById("actual-empty-specimen"),dialogHost=document.getElementById("catalog-dialog-host"),openButton=document.getElementById("open-catalog-dialog");if(emptyHost&&emptyExample)emptyHost.replaceChildren(emptyExample);if(dialogHost&&detailExample&&openButton){detailExample.removeAttribute("open");dialogHost.replaceChildren(detailExample);openButton.addEventListener("click",()=>detailExample.showModal());detailExample.querySelector("#close")?.addEventListener("click",()=>detailExample.close());detailExample.addEventListener("click",e=>{if(e.target===detailExample)detailExample.close()})}
- const railHost=document.getElementById("rail-live-sample");if(railHost&&railExample){railExample.classList.add("rail-preview","acl-chip-rail");railHost.replaceChildren(railExample);railExample.addEventListener("click",e=>{const b=e.target.closest(".cdi");if(b){b.classList.toggle("on");b.setAttribute("aria-pressed",String(b.classList.contains("on")))}})}
+ const railHost=document.getElementById("rail-live-sample");if(railHost&&railExample){railExample.querySelector(".facet-scroll")?.removeAttribute("data-rail-ready");railExample.classList.add("rail-preview");railHost.replaceChildren(railExample);railHost.classList.add("cdir");aclInitCategoryRails(railHost);railExample.addEventListener("click",e=>{const b=e.target.closest(".cdi");if(b){b.classList.toggle("on");b.setAttribute("aria-pressed",String(b.classList.contains("on")))}})}
  window.ACL_CATALOG_AUDIT=counts;frame.remove();
 })();

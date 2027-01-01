@@ -7,7 +7,7 @@
  --radius-rect:16px;--radius-circle:50%;--radius-sm:var(--radius-rect);--radius-md:var(--radius-rect);--radius-lg:var(--radius-rect);--radius-pill:999px;
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:48px;--space-7:64px;--space-8:80px;--space-9:96px;
  --motion-fast:150ms;--motion-normal:300ms;--motion-slow:600ms;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,1,1);--ease-in-out:cubic-bezier(.4,0,.2,1);--ease-linear:linear;
- --layout-max:1240px;--layout-inset:48px;--grid-gap:24px;--section-gap:96px;--stack-gap:24px;--heading-gap:24px;--cluster-gap:12px;--page-top:48px;
+ --layout-max:1240px;--layout-inset:48px;--layout-content-width:min(calc(var(--layout-max) - 2 * var(--layout-inset)),calc(100% - 2 * var(--layout-inset)));--navbar-inner-inset:22px;--grid-gap:24px;--section-gap:96px;--stack-gap:24px;--heading-gap:24px;--cluster-gap:12px;--page-top:48px;
  --media-columns:3;--skill-columns:2;--skill-row-min:128px;--skill-row-pad:20px;
  --hero-pad-top:96px;--hero-pad-bottom:112px;--hero-inline:24px;--hero-gap:26px;--hero-min:min(680px,calc(100svh - 110px));
  --sec:var(--section-gap);

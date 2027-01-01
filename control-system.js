@@ -14,7 +14,7 @@ const ACL_CONTROLS=[
  ["sort",".sgb","text","Sort / Urutan awal / Pilihan"],
  ["category",".cdi","rect","Kategori dipilih atau tidak"],
  ["search-chip",".chip","rect","Chip rekomendasi"],
- ["filter-toggle",".filter-toggle","rect","Buka filter topik dan level"],
+ ["category-scroll",".rail-arrow","text","Chevron scroll kategori"],
  ["filter-reset",".filter-reset","rect","Reset filter"],
  ["arrow",".arw","circle","Chevron carousel"],
  ["search-close",".sxb","circle","Tutup pencarian"],
@@ -54,3 +54,6 @@ function aclReorder(grid,update){
  const ms=aclMotionMs("--motion-normal")||300;
  for(const e of items()){const a=old.get(key(e)),b=e.getBoundingClientRect();if(a&&Math.hypot(a.x-b.x,a.y-b.y)>1)e.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px)`},{transform:"translate(0,0)"}],{duration:ms,easing:getComputedStyle(document.documentElement).getPropertyValue("--ease-in-out").trim()})}
 }
+
+/* Same pattern as Monetin: fixed all chip, native horizontal category scroll. */
+function aclInitCategoryRails(root=document){for(const group of root.querySelectorAll(".facet-scroll")){if(group.dataset.railReady)return;group.dataset.railReady="1";const rail=group.querySelector(".acl-chip-rail"),prev=group.querySelector(".prev"),next=group.querySelector(".next");if(!rail||!prev||!next)continue;const sync=()=>{const max=rail.scrollWidth-rail.clientWidth,sc=rail.scrollLeft;prev.hidden=sc<2;next.hidden=max-sc<2;group.classList.toggle("can-prev",!prev.hidden);group.classList.toggle("can-next",!next.hidden)};rail.addEventListener("scroll",sync,{passive:true});const ro=new ResizeObserver(()=>{if(!group.isConnected){ro.disconnect();return}sync()});ro.observe(group);ro.observe(rail);for(const b of [prev,next])b.addEventListener("click",()=>{rail.scrollBy({left:Number(b.dataset.railStep)*Math.max(120,rail.clientWidth*.75),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})});rail.addEventListener("wheel",e=>{if(!matchMedia("(hover:hover)").matches||e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;const max=rail.scrollWidth-rail.clientWidth,d=e.deltaY;if(max<2||(d<0?rail.scrollLeft<=0:rail.scrollLeft>=max-1))return;e.preventDefault();rail.scrollLeft+=d},{passive:false});requestAnimationFrame(sync)}}
