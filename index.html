@@ -28,10 +28,10 @@
 <header id="hdr">
   <a class="logo" href="#" aria-label="AI Creator Labs, beranda"><picture><source media="(max-width: 860px)" srcset="images/logo-sidebar.webp"><img alt="" src="images/logo-navbar.webp"></picture></a>
   <button class="msb" type="button" id="msb" aria-label="Cari"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h6v2H4zM4 6h2v4H4zM10 6h2v4h-2zM4 10h6v2H4zM12 12h2v2h-2zM14 14h2v2h-2zM16 16h2v2h-2z"/></svg><span>Cari…</span></button>
-  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18v2h-18zM3 11h18v2h-18zM3 17h18v2h-18z"/></svg></button>
   <div class="nav" id="nav"><div class="nl" id="nl"></div><div class="nr"><a class="btn ghost lg" href="#" data-login>Login</a><a class="btn pri nb" href="#resources" data-go="resources">Mulai belajar</a></div></div>
+  <button class="burger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mtabs"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18v2h-18zM3 11h18v2h-18zM3 17h18v2h-18z"/></svg></button>
 <div class="mp" id="mp" aria-hidden="true"><div class="mpi" id="mpi"></div></div>
-<nav class="mtabs" id="mtabs" aria-label="Navigasi cepat"><a href="#" data-go="" data-mt="">Beranda</a><a href="#resources" data-go="resources" data-mt="resources">Resources</a><a href="#knowledges" data-go="knowledges" data-mt="knowledges">Knowledges</a><a href="#articles" data-go="articles" data-mt="articles">Articles</a></nav>
+<nav class="mtabs" id="mtabs" aria-label="Navigasi utama" aria-hidden="true" inert><a href="#" data-go="" data-mt="">Beranda</a><a href="#resources" data-go="resources" data-mt="resources">Resources</a><a href="#knowledges" data-go="knowledges" data-mt="knowledges">Knowledges</a><a href="#articles" data-go="articles" data-mt="articles">Articles</a></nav>
 </header>
 <main id="view"></main>
 <footer>
@@ -45,7 +45,7 @@
 <nav class="fcol" aria-label="Topik artikel"><h4>Topik</h4><a href="#articles" data-tag="prompting">Prompting</a><a href="#articles" data-tag="agents">Agents</a><a href="#articles" data-tag="workflow">Workflow</a><a href="#articles" data-tag="content">Content</a></nav>
 </div>
 <div class="fbig" aria-hidden="true">AI Creator Labs</div>
-<div class="fbot"><span class="footer-copyright">© 2026 AI Creator Labs. All rights reserved.</span><button class="btn" id="top" type="button">Kembali ke atas ↑</button><span class="footer-credit">Web Designed by Felisha Iskandar</span></div>
+<div class="fbot"><span class="footer-copyright">© 2026 <span class="legal-phrase">AI Creator Labs.</span> <span class="legal-phrase">All rights reserved.</span></span><button class="btn" id="top" type="button">Kembali ke atas ↑</button><span class="footer-credit"><span class="legal-phrase">Web Design by</span> <span class="legal-phrase">Felisha Iskandar</span></span></div>
 </div></div>
 </footer>
 </div>
@@ -214,7 +214,7 @@ function dirItems(k){
 if(k==="resources"){const cs=[...new Set(RES.map(r=>r.c))];return [{l:"",all:["r",!RCS.size],it:cs.map(c=>({t:"r",v:c,n:c,c:RES.filter(r=>r.c===c).length,on:RCS.has(c)}))}]}
 if(k==="knowledges")return [{l:"Topik",all:["c",!VCS.size],it:ALLT.map(c=>({t:"c",v:c,n:c,c:VID.filter(v=>vtg(v).includes(c)).length,on:VCS.has(c)}))},{l:"Level",all:["l",!VLS.size],it:["Beginner","Intermediate","Advanced"].map(l=>({t:"l",v:l,n:l,c:VID.filter(v=>v.lv===l).length,on:VLS.has(l)}))}];
 return [{l:"Topik",all:["a",!ACS.size],it:TAGS.map(t=>({t:"a",v:t.k,n:t.n,c:t.a.length,on:ACS.has(t.k)}))},{l:"Level",all:["al",!ALS.size],it:ARTICLE_LEVELS.map(l=>({t:"al",v:l,n:l,c:ART.filter(a=>a.lv===l).length,on:ALS.has(l)}))}]}
-function dirHtml(k){const count=k==="articles"?ACS.size+ALS.size:k==="knowledges"?VCS.size+VLS.size:0;return `<nav class="cdir" aria-label="Kategori"><div class="facet-content">${dirItems(k).map(g=>`<div class="facet-row" role="group" aria-label="${esc(g.l||"Kategori")}">${g.l?`<div class="facet-label"><div class="cdl">${g.l}</div>${g.l==="Topik"&&count?'<button type="button" class="filter-reset">Reset filter</button>':""}</div>`:""}<div class="facet-track">${`<button type="button" class="cdi${g.all[1]?" on":""}" data-cda="${g.all[0]}" aria-pressed="${g.all[1]}"><span>Semua</span><sup>${({resources:RES,knowledges:VID,articles:ART})[k].length}</sup></button>`}<div class="facet-scroll"><div class="cdg acl-chip-rail" tabindex="0" aria-label="Geser ${esc(g.l||"kategori")}">${g.it.map(x=>`<button type="button" class="cdi${x.on?" on":""}" data-cdt="${x.t}" data-cdv="${esc(x.v)}" aria-pressed="${x.on}"><span>${esc(x.n)}</span><sup>${x.c}</sup>${x.on?`<i class="cdx" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M5 5h3v3h-3zM16 5h3v3h-3zM8 8h3v3h-3zM13 8h3v3h-3zM10 10h4v4h-4zM8 13h3v3h-3zM13 13h3v3h-3zM5 16h3v3h-3zM16 16h3v3h-3z"/></svg></i>`:""}</button>`).join("")}</div><button type="button" class="rail-arrow prev" data-rail-step="-1" aria-label="Kategori sebelumnya" hidden>${IC.chev}</button><button type="button" class="rail-arrow next" data-rail-step="1" aria-label="Kategori berikutnya" hidden>${IC.chev}</button></div></div></div>`).join("")}</div></nav>`}
+function dirHtml(k){const count=k==="articles"?ACS.size+ALS.size:k==="knowledges"?VCS.size+VLS.size:0;return `<nav class="cdir" aria-label="Kategori"><div class="facet-content">${dirItems(k).map(g=>`<div class="facet-row" role="group" aria-label="${esc(g.l||"Kategori")}">${g.l?`<div class="facet-label"><div class="cdl">${g.l}</div>${g.l==="Topik"&&count?'<button type="button" class="filter-reset">Reset filter</button>':""}</div>`:""}<div class="facet-track"><button type="button" class="rail-arrow prev" data-rail-step="-1" aria-label="Kategori sebelumnya" hidden>${IC.chev}</button>${`<button type="button" class="cdi${g.all[1]?" on":""}" data-cda="${g.all[0]}" aria-pressed="${g.all[1]}"><span>Semua</span><sup>${({resources:RES,knowledges:VID,articles:ART})[k].length}</sup></button>`}<div class="facet-scroll"><div class="cdg acl-chip-rail" tabindex="0" aria-label="Geser ${esc(g.l||"kategori")}">${g.it.map(x=>`<button type="button" class="cdi${x.on?" on":""}" data-cdt="${x.t}" data-cdv="${esc(x.v)}" aria-pressed="${x.on}"><span>${esc(x.n)}</span><sup>${x.c}</sup>${x.on?`<i class="cdx" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M5 5h3v3h-3zM16 5h3v3h-3zM8 8h3v3h-3zM13 8h3v3h-3zM10 10h4v4h-4zM8 13h3v3h-3zM13 13h3v3h-3zM5 16h3v3h-3zM16 16h3v3h-3z"/></svg></i>`:""}</button>`).join("")}</div><button type="button" class="rail-arrow next" data-rail-step="1" aria-label="Kategori berikutnya" hidden>${IC.chev}</button></div></div></div>`).join("")}</div></nav>`}
 function wrap(k){window.__pg=k;renderSide(k);const bar=view.querySelector(".vbar");if(!bar)return;const seg=bar.querySelector(".seg"),grid=view.querySelector("#rgrid,#vgrid,#abody");
 const row=document.createElement("div");row.className="dres";row.innerHTML='<span class="dcnt" id="dcnt" role="status" aria-live="polite"></span>';if(seg)row.appendChild(seg);
 bar.insertAdjacentHTML("afterend",dirHtml(k));view.querySelector(".cdir").after(row);aclInitCategoryRails(view);
@@ -297,14 +297,14 @@ sec("Berdasarkan Topik",TAGS.map(t=>mi(`data-tag="${t.k}"`,"#articles",ci(TCAT[t
 sec("Artikel Terbaru",["Tujuh fase kerja dengan AI","Satu ide, lima format","Agent itu apa, sebenarnya?","Belajar pelan, bukan ketinggalan"].map(t=>{const i=nart(t),a=ART[i];return mi(`data-nart="${i}"`,"#articles",ci(a.g),a.t,a.d+" · "+a.m)})));
 $("#mpi").innerHTML=LAY}
 buildNav();
-const hdr=$("#hdr"),burger=$(".burger");
+const hdr=$("#hdr"),burger=$(".burger"),mobileNav=$("#mtabs"),compactNav=matchMedia("(max-width:860px)");
 const closeNav=()=>hdr.querySelectorAll(".dd.open").forEach(d=>{d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")});
-const closeMenu=()=>{closeNav();hideMp();hdr.classList.remove("menu");burger.setAttribute("aria-expanded","false")};
+const closeMenu=()=>{closeNav();hideMp();hdr.classList.remove("menu");burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Buka menu navigasi");mobileNav.inert=true;mobileNav.setAttribute("aria-hidden","true")};
 hdr.addEventListener("click",e=>{
-if(e.target.closest(".burger")){const o=hdr.classList.toggle("menu");burger.setAttribute("aria-expanded",o);if(!o)closeNav();return}
+if(e.target.closest(".burger")){if(hdr.classList.contains("menu")){closeMenu();return}hdr.classList.add("menu");burger.setAttribute("aria-expanded","true");burger.setAttribute("aria-label","Tutup menu navigasi");mobileNav.inert=false;mobileNav.setAttribute("aria-hidden","false");return}
 const db=e.target.closest(".ddb");
 if(db){hdr.classList.remove("hush");const d=db.parentElement;if(HOV.matches){Q="";CAT="";TAG="";go(db.dataset.k);closeNav();hideMp();hdr.classList.add("hush");return}const was=d.classList.contains("open");closeNav();if(!was){d.classList.add("open");db.setAttribute("aria-expanded","true")}return}
-const a=e.target.closest("a[data-go],a[data-res],a[data-tag],a[data-vid],a[data-nsort],a[data-nres],a[data-nart]");if(!a)return;
+const a=e.target.closest("a[data-go],a[data-res],a[data-tag],a[data-vid],a[data-nsort],a[data-nres],a[data-nart]");if(!a)return;const fromMobileNav=!!a.closest("#mtabs");if(fromMobileNav){const focusPage=()=>requestAnimationFrame(()=>{const h=view.querySelector("h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}});if(location.hash.slice(1)===a.dataset.go)focusPage();else addEventListener("hashchange",focusPage,{once:true})}
 e.preventDefault();const d=a.dataset;Q="";CAT="";TAG="";
 if(d.res){CAT=d.res;go("resources")}
 else if(d.tag){TAG=d.tag;go("articles")}
@@ -328,7 +328,7 @@ mp.addEventListener("mouseenter",()=>clearTimeout(hT));
 mp.addEventListener("mouseleave",()=>{if(HOV.matches)hT=setTimeout(hideMp,aclMotionMs("--motion-intent-dwell"))});
 const syncMpHeight=()=>{const L=mp.querySelector(".ml.on");if(L)mpi.style.setProperty("--h",L.offsetHeight+"px")};addEventListener("resize",syncMpHeight);if("ResizeObserver" in window){const mo=new ResizeObserver(syncMpHeight);mp.querySelectorAll(".ml").forEach(l=>mo.observe(l))}
 document.addEventListener("click",e=>{if(!hdr.contains(e.target))closeMenu()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const wasOpen=hdr.classList.contains("menu");closeMenu();if(wasOpen&&compactNav.matches)burger.focus({preventScroll:true})}});compactNav.addEventListener("change",()=>{if(!compactNav.matches)closeMenu()});
 route();
 
 
@@ -475,7 +475,7 @@ document.addEventListener("mouseout",function(e){var l=e.target.closest&&e.targe
 <script>document.querySelectorAll(".ftp").forEach(function(p){p.innerHTML=TAGS.map(function(t){return '<span class="ftc">'+ci(t.n)+"<em>"+esc(t.n)+"</em></span>"}).join("")});</script>
 <script>document.addEventListener("click",function(e){var f=e.target.closest&&e.target.closest("#ask");if(!f)return;var q=document.getElementById("q");if(q&&e.target.closest("button"))return;openSearch(q?q.value:"");if(q)q.blur()});
 document.addEventListener("keydown",function(e){if(e.target&&e.target.id==="q"&&e.key.length===1&&!e.metaKey&&!e.ctrlKey){e.preventDefault();openSearch((e.target.value||"")+e.key);e.target.blur()}});
-(function(){const mt=document.getElementById("mtabs");if(!mt)return;const sync=()=>{const h=location.hash.slice(1);let on=null;mt.querySelectorAll("a").forEach(a=>{const m=a.dataset.mt===h||(!h&&a.dataset.mt==="");a.classList.toggle("on",m);if(m)on=a});if(on&&mt.scrollWidth>mt.clientWidth){const l=on.offsetLeft-(mt.clientWidth-on.offsetWidth)/2;try{mt.scrollTo({left:l,behavior:"smooth"})}catch(_){mt.scrollLeft=l}}};addEventListener("hashchange",sync);addEventListener("load",sync);sync()})();
+(function(){const mt=document.getElementById("mtabs");if(!mt)return;const sync=()=>{const h=location.hash.slice(1);let on=null;mt.querySelectorAll("a").forEach(a=>{const m=a.dataset.mt===h||(!h&&a.dataset.mt==="");a.classList.toggle("on",m);if(m){a.setAttribute("aria-current","page");on=a}else a.removeAttribute("aria-current")});if(on&&mt.scrollWidth>mt.clientWidth){const l=on.offsetLeft-(mt.clientWidth-on.offsetWidth)/2;try{mt.scrollTo({left:l,behavior:"smooth"})}catch(_){mt.scrollLeft=l}}};addEventListener("hashchange",sync);addEventListener("load",sync);sync()})();
 
 (function(){const b=document.getElementById("msb");if(b)b.addEventListener("click",()=>{try{openSearch()}catch(_){}})})();
 </script>

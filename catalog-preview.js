@@ -45,7 +45,7 @@
     if(route==="resources"){railExample=d.querySelector(".facet-row")?.cloneNode(true);d.querySelector(".sk")?.click();await routeReady();capture("Detail dialog");detailExample=d.querySelector("#dlg")?.cloneNode(true);d.querySelector("#dlg")?.close();const rq=d.querySelector("#rq");if(rq){rq.value="tidak-ada-materi-123";rq.dispatchEvent(new w.Event("input",{bubbles:true}));await routeReady();emptyExample=d.querySelector("#rgrid .empty")?.cloneNode(true);rq.value="";rq.dispatchEvent(new w.Event("input",{bubbles:true}))}}
   }
   w.location.hash="search/agent";await routeReady();capture("Hasil pencarian lengkap");
-  frame.style.width="390px";frame.style.height="844px";w.location.hash="";await delay(400);capture("Mobile home");
+  frame.style.width="390px";frame.style.height="844px";w.location.hash="";await delay(400);capture("Mobile home");d.querySelector(".burger")?.click();await delay(350);capture("Mobile menu open");try{w.closeMenu()}catch{}
   w.location.hash="knowledges";await delay(300);capture("Mobile directory");const ft=d.querySelector(".filter-toggle");if(ft&&!ft.closest(".expanded"))ft.click();d.querySelector(".cdi[data-cdt]")?.click();await routeReady();capture("Mobile filter");
  }catch(e){sourceError=true;console.error(e)}
  for(const [kind,sel,shape,label] of ACL_CONTROLS){
