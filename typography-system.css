@@ -60,8 +60,5 @@ h1,h2,h3{text-wrap:balance}
 /* Semantic groups are strictly typographically transparent, even in legacy .ddi/.result-item span selectors. */
 [class].acl-phrase,[class].acl-tail-group{display:inline-block!important;font:inherit!important;letter-spacing:inherit!important;color:inherit!important;margin:0!important;padding:0!important;text-transform:inherit!important;line-height:inherit!important;max-inline-size:100%;vertical-align:baseline}
 
-/* Decorative wordmark only: keep the responsive base size unless measured rail requires a smaller fit. */
-.fwide .fbig[data-type-role="wordmark"]{font-size:min(var(--type-wordmark),var(--wordmark-fit,var(--type-wordmark)))!important}
-
-/* Mobile wordmark fits the measured content rail, filling but not exceeding it. */
-@media(max-width:700px){.fwide .fbig[data-type-role="wordmark"]{font-size:var(--wordmark-fit,var(--type-wordmark))!important}}
+/* Expressive footer wordmark uses the actual shared content rail at every width. */
+.fwide .fbig[data-type-role="wordmark"]{font-size:var(--wordmark-fit,var(--type-wordmark))!important}

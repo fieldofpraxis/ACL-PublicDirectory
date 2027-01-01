@@ -1493,6 +1493,8 @@ body:not(.onsub) footer{margin-top:var(--section-gap)}
 @media(max-width:360px){.fres .car>*{flex-basis:82%}.car.sk3 .sk.sl2,#rgrid .sk.sl2{column-gap:var(--space-3);padding-inline:var(--space-2)!important}.fres .fvb{margin-inline:0}.fres .abig h3,.fres .abig p,.fres .abig .amt,.fres .abig .alk{margin-inline:0!important}}
 /* Functional footer rows share the canonical content rail; expressive gradient/wordmark stay full bleed. */
 .fwide .fwrap,.fwide .fbot{width:100%;max-width:calc(var(--layout-max) - 2 * var(--layout-inset));margin-inline:auto}
+/* Equal link tracks use the shared grid gap; desktop group starts on the header action rail. */
+@media(min-width:821px){.fwide .fwrap{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,calc((var(--footer-links-span) - var(--grid-gap))/2)));column-gap:var(--grid-gap)}}
 .fwide .flg{align-self:flex-start;display:inline-flex;width:max-content;max-width:100%}
 .fwide .fbig{max-width:none;white-space:nowrap;text-wrap:initial;overflow-wrap:normal;margin-bottom:var(--space-5)!important}
 .fwide .fbot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--grid-gap);padding-block:var(--space-4) var(--space-5)}
