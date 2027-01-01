@@ -1,23 +1,22 @@
-# AI Creator Labs - Learning Portal
+# AI Creator Labs — Learning Portal
 
-Landing page portal belajar AI: Home, Resources (Skills), Knowledges (video library), dan Articles.
+Static site (HTML + CSS + JavaScript, no build step) for Home, Resources, Knowledges, Articles and unified Search.
 
-## Menjalankan
+## Local preview
+`python3 -m http.server 8766 --bind 127.0.0.1`
+Open http://127.0.0.1:8766/. The design-system catalog is at /design-system.html.
 
-`index.html` (CSS dan JS inline) plus folder `images/` untuk semua gambar. Buka `index.html` langsung di browser, atau deploy folder ini ke hosting statis apa pun (GitHub Pages, Netlify, Vercel). Jaga `index.html` dan `images/` tetap sejajar.
+## Shared design system
+See [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). The site and catalog import the same tokens, component styles, catalogue data and renderer. Keep them together when deploying. Changes to shared components must be applied in the shared source, not independently pasted into each page.
 
-## Gambar
+## Data and publishing
+- `content-data.js`: source of resources, video records, article metadata and category palette.
+- Existing video IDs point to their own YouTube URLs; missing IDs and skill links are intentionally unavailable. Article previews are not complete articles.
+- Stats reflect actual catalogue counts. Testimonials are explicitly demo examples, not confirmed customer quotes; do not represent them as genuine. Sort lists are editorial/demo order, not analytics-backed popularity.
+- Login integration, article URLs/text, skill links, verified durations/levels and testimonial/statistical evidence remain to be supplied by ACL. Existing images are preserved.
+- Hash navigation supports #resources, #knowledges, #articles and #search/QUERY.
+- No production push before explicit approval.
 
-Semua gambar ada di `images/`; ganti file di situ (nama sama) untuk mengubah tampilannya:
+## Client handoff
 
-- `video-thumb-1..11.webp`: thumbnail video
-- `article-man.webp`, `article-hands.webp`: foto placeholder artikel (selang-seling)
-- `cta-bg.webp`: foto di blok "Mau belajar apa hari ini?"
-- `logo-navbar.webp`, `logo-sidebar.webp`: logo
-- `menu-resources.webp`, `menu-knowledges.webp`, `menu-articles.webp`: gambar di dropdown menu
-
-## Catatan
-
-- Navigasi memakai hash routing (`#resources`, `#knowledges`, `#articles`).
-- Responsif untuk desktop dan HP.
-- Masih placeholder: link video (satu URL YouTube), daftar dan URL skills, gambar artikel, testimoni, FAQ, dan statistik.
+Panduan pengisian konten untuk tim ACL: [CONTENT-HANDOFF.md](CONTENT-HANDOFF.md). Tim ACL dapat mengganti data contoh di repository; data yang memerlukan integrasi (artikel lengkap, login, analytics) dijelaskan terpisah. Tidak perlu mengubah design system hanya untuk mengisi konten.

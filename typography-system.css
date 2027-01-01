@@ -1,0 +1,50 @@
+/* Canonical semantic typography. Portal data-type-role and catalog role classes share exactly these declarations. */
+:is([data-type-role="hero"],.type-role-hero,.home h1){font-family:var(--sans)!important;font-size:var(--type-hero)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-tight)!important;letter-spacing:var(--tracking-tight)!important}
+:is([data-type-role="display"],.type-role-display,.fth,.tph){font-family:var(--sans)!important;font-size:var(--type-display)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-tight)!important;letter-spacing:var(--tracking-tight)!important}
+:is([data-type-role="page-title"],.type-role-page-title,.head h1,.head h2){font-family:var(--sans)!important;font-size:var(--type-heading)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-heading)!important;letter-spacing:var(--tracking-tight)!important}
+:is([data-type-role="section-title"],.type-role-section-title,.hc h2,.faqt h2,.rect h2,.ft,.hh h2,.ath h3){font-family:var(--sans)!important;font-size:var(--type-heading)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-heading)!important;letter-spacing:var(--tracking-heading)!important}
+:is([data-type-role="banner-title"],.type-role-banner-title,.fcta h2){font-family:var(--sans)!important;font-size:var(--type-banner)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-tight)!important;letter-spacing:var(--tracking-tight)!important}
+:is([data-type-role="section-subtitle"],.type-role-section-subtitle,.gh h3,.fh){font-family:var(--sans)!important;font-size:var(--type-subhead)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-heading)!important;letter-spacing:var(--tracking-heading)!important}
+:is([data-type-role="featured-title"],.type-role-featured-title,.fvb h3,.abig h3,.mit h3){font-family:var(--sans)!important;font-size:var(--type-feature)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-heading)!important;letter-spacing:var(--tracking-heading)!important}
+:is([data-type-role="card-title"],.type-role-card-title,.card h3,.asm h3,.asv h3,.sst2,.sit){font-family:var(--sans)!important;font-size:var(--type-card)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-card)!important;letter-spacing:var(--tracking-card)!important}
+:is([data-type-role="row-title"],.type-role-row-title,.sk h3,.sl2 h3,.row h3,.rc2 b,.fqb,.faql summary){font-family:var(--sans)!important;font-size:var(--type-row)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-card)!important;letter-spacing:var(--tracking-card)!important}
+:is([data-type-role="dialog-title"],.type-role-dialog-title,dialog h3){font-family:var(--sans)!important;font-size:var(--type-subhead)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-heading)!important;letter-spacing:var(--tracking-heading)!important}
+:is([data-type-role="body"],.type-role-body,.sub,.head p,.hs,.fd,.faqt p,.rect p,.fcta p,.ftag,.abig p){font-family:var(--sans)!important;font-size:var(--type-body)!important;font-weight:var(--weight-regular)!important;line-height:var(--leading-body)!important;letter-spacing:var(--tracking-normal)!important}
+:is([data-type-role="supporting"],.type-role-supporting,.card p,.sk p,.sl2 p,.rc2 span,.mt em,.ddi span,.result-item span,.preview-note){font-family:var(--sans)!important;font-size:var(--type-small)!important;font-weight:var(--weight-regular)!important;line-height:var(--leading-support)!important;letter-spacing:var(--tracking-normal)!important}
+:is([data-type-role="label"],.type-role-label,.btn:not(.pri),.more,.tl2,.sgb,.filter-toggle,.filter-reset,.alk,.chip,.mil,.fpill,.fpill span,.tn b,.fvl,.newb,.ssm,.fbot .btn){font-family:var(--sans)!important;font-size:var(--type-small)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-label)!important;letter-spacing:var(--tracking-normal)!important}
+:is([data-type-role="primary-label"],.type-role-primary-label,.btn.pri,.ask button){font-family:var(--sans)!important;font-size:var(--type-small)!important;font-weight:var(--weight-semibold)!important;line-height:var(--leading-label)!important;letter-spacing:var(--tracking-normal)!important}
+:is([data-type-role="category"],.type-role-category,.cdi,.dcnt,.stats .st span){font-family:var(--sans)!important;font-size:var(--type-body)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-label)!important;letter-spacing:var(--tracking-normal)!important}
+:is([data-type-role="metadata"],.type-role-metadata,.amt,.vm,.vm span,.sim,.cn,.row span,.tn span,.ssm2,.fbot span,.cdi sup,.dur,.bdg,.bdg2,.lv,.tl em,.cat,.tpc,.tpn,.ss i,.promo em,.ct em,.p1,.p2,.hint,kbd){font-family:var(--sans)!important;font-size:var(--type-caption)!important;font-weight:var(--weight-regular)!important;line-height:var(--leading-label)!important;letter-spacing:var(--tracking-normal)!important}
+:is([data-type-role="eyebrow"],.type-role-eyebrow,.eyebrow,.dl,.sgl,.fcol h4,.cdl,.scue span,.ssl,.slab){font-family:var(--sans)!important;font-size:var(--type-eyebrow)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-label)!important;letter-spacing:var(--tracking-label)!important}
+:is([data-type-role="nav"],.type-role-nav,.ddb,.mtabs a){font-family:var(--sans)!important;font-size:var(--type-nav)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-label)!important;letter-spacing:var(--tracking-label)!important}
+:is([data-type-role="link"],.type-role-link,.fcol a,.ddi b,.mt b,.otx b,.result-item strong){font-family:var(--sans)!important;font-size:var(--type-small)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-support)!important;letter-spacing:var(--tracking-normal)!important}
+:is([data-type-role="field"],.type-role-field,.ask input,.vs input,.msb span,.srbtn){font-family:var(--sans)!important;font-size:var(--type-field)!important;font-weight:var(--weight-regular)!important;line-height:var(--leading-label)!important;letter-spacing:var(--tracking-normal)!important}
+:is([data-type-role="search-display"],.type-role-search-display,.sbar input){font-family:var(--sans)!important;font-size:var(--type-search-display)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-tight)!important;letter-spacing:var(--tracking-tight)!important}
+:is([data-type-role="mono"],.type-role-mono,.sl2 .slug){font-family:var(--type-mono)!important;font-size:var(--type-caption)!important;font-weight:var(--weight-regular)!important;line-height:var(--leading-label)!important;letter-spacing:var(--tracking-normal)!important}
+:is([data-type-role="stat"],.type-role-stat,.stats .st b){font-family:var(--sans)!important;font-size:var(--type-stat)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-display)!important;letter-spacing:var(--tracking-tight)!important}
+:is([data-type-role="topic-display"],.type-role-topic-display,.tpt){font-family:var(--sans)!important;font-size:var(--type-topic)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-tight)!important;letter-spacing:var(--tracking-tight)!important}
+:is([data-type-role="wordmark"],.type-role-wordmark,.fbig){font-family:var(--sans)!important;font-size:var(--type-wordmark)!important;font-weight:var(--weight-medium)!important;line-height:var(--leading-display)!important;letter-spacing:var(--tracking-wordmark)!important}
+
+/* State and responsive exceptions: preserve locked rolling layout and accessibility. */
+[data-type-role="hero"] .hrot{font-size:1em;line-height:var(--leading-tight);letter-spacing:var(--tracking-tight)}
+[data-type-role="hero"] .hrot b{font-weight:var(--weight-medium)}
+@media(max-width:560px){[data-type-role="hero"] .hrot b[data-long]{font-size:var(--type-long-hero)}}
+[data-type-role="label"][aria-pressed="true"]{font-weight:var(--weight-semibold)!important}
+[data-type-role="metadata"].bdg,[data-type-role="metadata"].bdg2{font-weight:var(--weight-medium)!important}
+[data-type-role="eyebrow"]{text-transform:uppercase}
+[data-type-role="nav"]{text-transform:uppercase}
+h1,h2,h3{text-wrap:balance}
+.home h1{text-wrap:initial}
+
+/* Compact mobile nav must preserve all four labels without a horizontal scroll. */
+@media(max-width:700px){.mtabs a[data-type-role="nav"]{font-size:var(--type-nav)!important;letter-spacing:var(--tracking-nav-mobile)!important}}
+
+/* These semantic colour specimens read exactly the tokens used by portal selectors. */
+.text-color-specimen{color:var(--spec-text);background:linear-gradient(var(--spec-bg),var(--spec-bg)),var(--surface-dialog);border-radius:var(--radius-rect);padding:var(--space-4)}
+.text-gradient-hero,.text-gradient-display,.text-gradient-footer{background-clip:text;-webkit-background-clip:text;color:transparent}
+.text-gradient-hero{background-image:var(--text-gradient-hero)}
+.text-gradient-display{background-image:var(--text-gradient-display)}
+.text-gradient-footer{background-image:var(--text-gradient-footer)}
+
+:is([data-type-role="reading"],.type-role-reading,.fqa p,.faql details p,dialog p,.tc p){font-family:var(--sans)!important;font-size:var(--type-body)!important;font-weight:var(--weight-regular)!important;line-height:var(--leading-reading)!important;letter-spacing:var(--tracking-normal)!important}
+@media(max-width:700px){[data-type-role="hero"] .hrot b[data-long]{font-size:min(1em,var(--hero-long-fit))}}
