@@ -35,7 +35,7 @@ Canonical primary/secondary/muted, white/soft, accent/highlight, on-light/on-min
 ## Checklist coverage (actual-use scope)
 | Foundation / component | Authoritative source | Catalog / behavior evidence |
 |---|---|---|
-| Brand identity | actual logo-navbar.webp, logo-sidebar.webp, header responsive picture; favicon uses existing wordmark | #brand-foundations; compact/mobile and desktop, current sizes & spacing; no alternative light lockup supplied |
+| Brand identity | actual logo-navbar.webp, logo-sidebar.webp, header responsive picture; favicon uses standalone logogram, images/favicon.png (64×64 transparent PNG derived from logo-sidebar.webp without cropping or distortion) | #brand-foundations; compact/mobile and desktop, current sizes & spacing; no alternative light lockup supplied |
 | Colors, contrast, state | design-tokens.css text and surface roles | #text-colors, #shape-surfaces; real pairings and gradients |
 | Type hierarchy & leading | typography-system.js/css, design-tokens.css | #typography, #leading-examples: short body desktop 1.60/support 1.50, mobile both 1.40; long reading 1.60, heading 1.10; protected hero 1.08/stat .95 |
 | Grid/spacing | design-tokens.css, design-system.css | #layout-spacing, actual rails, column rule and section rhythm |
