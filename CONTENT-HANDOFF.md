@@ -10,7 +10,7 @@ Buka `content-data.js`. Format berikut merupakan contoh struktur, bukan data res
 |---|---|
 | Resources / skills (`RES`) | `t` judul, `c` kategori, `d` deskripsi singkat, `u` URL file/repository skill yang valid. Biarkan `u:null` jika belum tersedia. |
 | Knowledges / video (`VID`) | `t` judul, `c` kategori utama, `id` ID YouTube 11 karakter, `img` path thumbnail, `g` warna gradient art direction, `b` badge opsional seperti UPCOMING (hapus jika sudah tayang). |
-| Articles (`TAGS`) | `k` identifier topik, `n` nama kategori, `d` deskripsi topik, `a` daftar artikel dengan format `[judul, tanggal, waktu baca]`. |
+| Articles (`TAGS`) | `k` identifier topik, `n` nama kategori, `d` deskripsi topik, `a` daftar artikel dengan format `[judul, tanggal, waktu baca, level opsional]`. |
 | Kategori (`CATS`) | Nama kategori sebagai key; `a` dan `b` warna ikon, `i` SVG ikon. Gunakan kategori yang sudah ada. Kategori baru perlu disinkronkan dengan filter, navigasi dan design system oleh developer. |
 
 Contoh skill (ganti dengan data resmi):
@@ -32,10 +32,10 @@ Setelah video tayang, tambahkan `id` menggunakan ID video dari URL YouTube setel
 Contoh artikel (metadata preview):
 
 ```js
-["Judul artikel", "12 Nov 2026", "5 mnt"]
+["Judul artikel", "12 Nov 2026", "5 mnt", "Beginner"]
 ```
 
-Tanggal dan durasi baca contoh di file bukan klaim terverifikasi. Untuk menambahkan slug, URL atau naskah lengkap, sediakan data seperti `{title, category, summary, publishedAt, readingMinutes, image, url, body}`. Field `url` dan `body` **belum dirender oleh prototype**; developer perlu menambahkan mapping dan halaman/tautan artikel. Jangan isi HTML pihak luar secara langsung tanpa sanitasi. Deskripsi singkat artikel sekarang berada di `ADESC` dalam `index.html`; thumbnail contoh menggunakan `AIMG_ONE` dan `AIMG_TWO`.
+Contoh di atas hanya menunjukkan format, bukan klasifikasi nyata. Level opsional harus salah satu dari Beginner, Intermediate, Advanced. Jika belum diisi, artikel masuk filter Belum ditentukan; seluruh artikel demo saat ini belum punya level. Tanggal dan durasi baca contoh di file bukan klaim terverifikasi. Untuk menambahkan slug, URL atau naskah lengkap, sediakan data seperti `{title, category, summary, publishedAt, readingMinutes, image, url, body}`. Field `url` dan `body` **belum dirender oleh prototype**; developer perlu menambahkan mapping dan halaman/tautan artikel. Jangan isi HTML pihak luar secara langsung tanpa sanitasi. Deskripsi singkat artikel sekarang berada di `ADESC` dalam `index.html`; thumbnail contoh menggunakan `AIMG_ONE` dan `AIMG_TWO`.
 
 ## 2. Data yang perlu diselaraskan oleh developer
 

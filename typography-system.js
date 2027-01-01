@@ -17,7 +17,7 @@ const ACL_TYPE_ROLES=[
  ["primary-label",".btn.pri,.ask button","Mulai belajar","label CTA utama"],
  ["category",".cdi,.dcnt,.stats .st span","Prompt Engineering","label kategori / jumlah"],
  ["metadata",".amt,.vm,.vm span,.sim,.cn,.row span,.tn span,.ssm2,.fbot span,.cdi sup,.dur,.bdg,.bdg2,.lv,.tl em,.cat,.tpc,.tpn,.ss i,.promo em,.ct em,.p1,.p2,.hint,kbd","Pratinjau · 12 video","metadata & badge"],
- ["eyebrow",".eyebrow,.dl,.sgl,.fcol h4,.cdl,.scue span,.ssl,.slab","ACL Learning Portal","eyebrow / label uppercase"],
+ ["eyebrow",".eyebrow,.breadcrumb,.dl,.sgl,.fcol h4,.cdl,.scue span,.ssl,.slab","ACL Learning Portal","eyebrow / label uppercase"],
  ["nav",".ddb,.mtabs a","KNOWLEDGES","navigasi"],
  ["link",".fcol a,.ddi b,.mt b,.otx b,.result-item strong","Resources","tautan dan judul hasil"],
  ["field",".ask input,.vs input,.msb span,.srbtn","Mau belajar apa hari ini?","input dan placeholder"],

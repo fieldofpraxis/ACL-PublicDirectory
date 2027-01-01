@@ -25,6 +25,8 @@ const VID=[
 {c:"AI Income",t:"Blueprint",img:TH[8],g:"#38227e,#09081a"},
 {c:"AI Income",t:"5 Step",img:TH[9],g:"#38227e,#09081a"},
 {c:"AI Income",t:"30 Juta/Bulan",img:TH[10],b:"UPCOMING",g:"#38227e,#09081a"}];
+// Each article tuple: [title, date, reading time, optional verified level].
+// Level: Beginner | Intermediate | Advanced. Omit until ACL provides it; UI shows Belum ditentukan.
 const TAGS=[
 {k:"prompting",n:"AI Prompting",d:"Teknik menulis instruksi yang menghasilkan jawaban lebih tajam.",a:[["Anatomi prompt yang baik","12 Nov 2026","5 mnt"],["Contoh vs aturan: mana yang lebih efektif","03 Nov 2026","6 mnt"],["Kapan perlu prompt panjang","21 Okt 2026","4 mnt"]]},
 {k:"agents",n:"AI Agent",d:"Memahami cara kerja agent dan merancang alur yang bisa dipercaya.",a:[["Agent itu apa, sebenarnya?","15 Nov 2026","7 mnt"],["Tools: tangan dan mata sebuah agent","06 Nov 2026","6 mnt"],["Merancang loop yang tidak liar","28 Okt 2026","8 mnt"]]},

@@ -67,3 +67,9 @@ Desktop floating navbar shell derives from --layout-content-width (the same max 
 
 ### Directory category rails (supersedes collapsed filters)
 All directory category groups are single-line native horizontal rails on every width, with fixed Semua and scrollable options. Resources and Articles have one group; Knowledges uses permanently visible Topik and Level rows, with counts, multi-selection and reset. Desktop chevrons appear only for available scroll directions; touch swipes use the same scroll containers. Search suggestions and content grids retain their existing independent behavior.
+
+Category rail controls reuse the existing ACL pixel chevron (IC.chev), rotated 90° left/right. Desktop controls sit outside the clipped rail, with transparent background, 44px hit area and no overlapping fade block; unavailable direction is disabled. Touch shows native horizontal scrolling without arrows.
+
+Updated: directional pixel arrows have stable reserved edge slots only on overflowing desktop rails; hidden/inert when unavailable, left arrow at left and right arrow at right. Both Articles and Knowledges use the same two group rails. Article level is optional client metadata; all current demo articles are Belum ditentukan, with no fabricated level. A level filter combines with topic/search/sort and reset.
+
+Subroute breadcrumb replaces former standalone eyebrow; Beranda and any real parent are actual hash route links, current page is aria-current=page, with ACL pixel-chevron separator. Home has no redundant breadcrumb; content details in modal use current route as parent, not an invented detail URL, and Login modal is excluded. Keyboard navigation moves focus to the actual destination headline. Catalog samples actual markup.

@@ -2,7 +2,7 @@
 (async function(){
  const frame=document.getElementById("control-source"),target=document.getElementById("control-inventory"),status=document.getElementById("coverage-status");
  if(!frame||!target)return;
- const delay=ms=>new Promise(r=>setTimeout(r,ms)),seen=new Map();let sourceError=false,detailExample=null,emptyExample=null,railExample=null;
+ const delay=ms=>new Promise(r=>setTimeout(r,ms)),seen=new Map();let sourceError=false,detailExample=null,emptyExample=null,railExample=null,articleRailExample=null,breadcrumbExample=null;
  const routeReady=()=>delay(180);
  function visible(el){const r=el.getBoundingClientRect(),s=el.ownerDocument.defaultView.getComputedStyle(el);return r.width>0&&r.height>0&&s.visibility!=="hidden"&&s.display!=="none"&&!el.closest("[hidden],[aria-hidden=true]")}
  function signature(e){return e.dataset.control+"|"+e.tagName+"|"+(e.dataset.car||"")+"|"+(e.dataset.control==="logo-link"?(e.querySelector("img")?.currentSrc||""):"")+"|"+[...e.classList].filter(x=>!["on","act","open","hot"].includes(x)).join(".")}
@@ -40,7 +40,7 @@
   try{w.closeMenu()}catch{}
   try{w.openSearch("",d.querySelector("#q"));await routeReady();capture("Search rekomendasi");const q=d.querySelector("#sq");q.value="agent";q.dispatchEvent(new w.Event("input",{bubbles:true}));await routeReady();capture("Search hasil");w.closeSearch(false)}catch(e){console.warn(e)}
   for(const route of ["resources","knowledges","articles"]){
-    w.location.hash=route;await routeReady();capture(route);
+    w.location.hash=route;await routeReady();capture(route);if(!breadcrumbExample)breadcrumbExample=d.querySelector(".breadcrumb")?.cloneNode(true);if(route==="articles")articleRailExample=d.querySelector(".facet-content")?.cloneNode(true);
     if(route==="knowledges"){const b=d.querySelector(".filter-toggle");if(b){b.click();d.querySelector(".cdi[data-cdt]")?.click();await routeReady();capture("Filter aktif");}}
     if(route==="resources"){railExample=d.querySelector(".facet-row")?.cloneNode(true);d.querySelector(".sk")?.click();await routeReady();capture("Detail dialog");detailExample=d.querySelector("#dlg")?.cloneNode(true);d.querySelector("#dlg")?.close();const rq=d.querySelector("#rq");if(rq){rq.value="tidak-ada-materi-123";rq.dispatchEvent(new w.Event("input",{bubbles:true}));await routeReady();emptyExample=d.querySelector("#rgrid .empty")?.cloneNode(true);rq.value="";rq.dispatchEvent(new w.Event("input",{bubbles:true}))}}
   }
@@ -72,5 +72,7 @@
  status.textContent=sourceError?"Gagal membaca portal; jalankan melalui server lokal.":`${counts.variants} varian aktif · ${counts.examples} variasi markup nyata. Tercatat tetapi tidak tampil di portal aktif (legacy/conditional): ${missing.join(", ")||"tidak ada"}.`;
  const emptyHost=document.getElementById("actual-empty-specimen"),dialogHost=document.getElementById("catalog-dialog-host"),openButton=document.getElementById("open-catalog-dialog");if(emptyHost&&emptyExample)emptyHost.replaceChildren(emptyExample);if(dialogHost&&detailExample&&openButton){detailExample.removeAttribute("open");dialogHost.replaceChildren(detailExample);openButton.addEventListener("click",()=>detailExample.showModal());detailExample.querySelector("#close")?.addEventListener("click",()=>detailExample.close());detailExample.addEventListener("click",e=>{if(e.target===detailExample)detailExample.close()})}
  const railHost=document.getElementById("rail-live-sample");if(railHost&&railExample){railExample.querySelector(".facet-scroll")?.removeAttribute("data-rail-ready");railExample.classList.add("rail-preview");railHost.replaceChildren(railExample);railHost.classList.add("cdir");aclInitCategoryRails(railHost);railExample.addEventListener("click",e=>{const b=e.target.closest(".cdi");if(b){b.classList.toggle("on");b.setAttribute("aria-pressed",String(b.classList.contains("on")))}})}
+ const crumbHost=document.getElementById("breadcrumb-live-sample");if(crumbHost&&breadcrumbExample){breadcrumbExample.querySelectorAll("a[data-breadcrumb-route]").forEach(a=>a.href="index.html#"+a.dataset.breadcrumbRoute);crumbHost.replaceChildren(breadcrumbExample)}
+ const articleHost=document.getElementById("article-rail-live-sample");if(articleHost&&articleRailExample){articleRailExample.querySelectorAll(".facet-scroll").forEach(x=>x.removeAttribute("data-rail-ready"));articleHost.replaceChildren(articleRailExample);articleHost.classList.add("cdir");aclInitCategoryRails(articleHost);articleHost.addEventListener("click",e=>{const b=e.target.closest(".cdi");if(b){b.classList.toggle("on");b.setAttribute("aria-pressed",String(b.classList.contains("on")))}})}
  window.ACL_CATALOG_AUDIT=counts;frame.remove();
 })();

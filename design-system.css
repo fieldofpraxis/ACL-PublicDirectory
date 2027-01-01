@@ -1450,13 +1450,19 @@ body:not(.onsub) footer{margin-top:var(--section-gap)}
 .facet-scroll .acl-chip-rail{display:flex!important;flex-wrap:nowrap!important;gap:var(--cluster-gap);min-width:0;max-width:100%;width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scroll-padding-inline:0;padding:var(--space-1) 0;scrollbar-width:none;touch-action:pan-x pan-y;margin:0}
 .facet-scroll .acl-chip-rail::-webkit-scrollbar{display:none}
 .facet-scroll .acl-chip-rail>button{flex:none;min-height:44px;white-space:nowrap;scroll-snap-align:start}
-.facet-scroll .rail-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:32px;height:44px;border:0;background:var(--bg);font-size:var(--type-subhead);color:var(--text-secondary);cursor:pointer;padding:0;display:grid;place-items:center}
+/* ACL pixel chevrons live beside the clip, never over category text. */
+.facet-scroll{display:flex;align-items:center}
+.facet-scroll .acl-chip-rail{flex:1;width:0;scroll-padding-inline:0}
+.facet-scroll .rail-arrow{flex:0 0 44px;width:44px;height:44px;border:0;background:transparent;color:var(--text-secondary);cursor:pointer;padding:0;display:grid;place-items:center;transition:color var(--motion-fast),opacity var(--motion-fast)}
 .facet-scroll .rail-arrow[hidden]{display:none}
-.facet-scroll .rail-arrow:hover{color:var(--text-accent)}
-.facet-scroll .rail-arrow.prev{left:0}.facet-scroll .rail-arrow.next{right:0}
-.facet-scroll.can-prev .acl-chip-rail{scroll-padding-left:32px}.facet-scroll.can-next .acl-chip-rail{scroll-padding-right:32px}
-@media(hover:hover) and (pointer:fine){.facet-scroll.can-prev .rail-arrow.prev{background:linear-gradient(90deg,var(--bg) 70%,transparent)}.facet-scroll.can-next .rail-arrow.next{background:linear-gradient(270deg,var(--bg) 70%,transparent)}}
-@media(hover:none),(pointer:coarse){.facet-scroll .rail-arrow{display:none!important}.facet-scroll .acl-chip-rail{scroll-padding-inline:0}}
+.facet-scroll.has-overflow .rail-arrow[hidden]{display:grid;visibility:hidden;pointer-events:none}
+.facet-scroll .rail-arrow.prev{order:-1}
+.facet-scroll .rail-arrow:hover:not(:disabled){color:var(--text-accent)}
+.facet-scroll .rail-arrow:disabled{opacity:.35;cursor:default}
+.facet-scroll .rail-arrow .ch{display:block;width:22px;height:22px;color:inherit;text-shadow:none}
+.facet-scroll .rail-arrow.prev .ch{transform:rotate(90deg)}
+.facet-scroll .rail-arrow.next .ch{transform:rotate(-90deg)}
+@media(max-width:760px),(hover:none),(pointer:coarse){.facet-scroll .rail-arrow{display:none!important}}
 @media(max-width:700px){.cdir .facet-content{gap:var(--space-3)}.cdir .facet-label{margin-bottom:var(--space-1)}.cdir .cdi{padding-inline:var(--space-3)!important}}
 /* Prevent grid min-content sizing from widening mobile viewport. */
 .cdir .facet-content{grid-template-columns:minmax(0,1fr)}
@@ -1469,3 +1475,14 @@ body:not(.onsub) footer{margin-top:var(--section-gap)}
  .cdir .facet-label{margin:0;min-height:0;flex-direction:column;align-items:flex-start;gap:0}
  .cdir .facet-label .filter-reset{padding-inline:0;min-height:24px}
 }
+
+/* Shared breadcrumb: reuse eyebrow scale, actual route links, pixel separator. */
+.breadcrumb{color:var(--text-secondary);text-transform:uppercase;font-family:var(--sans);font-size:var(--type-eyebrow);font-weight:var(--weight-medium);line-height:var(--leading-label);letter-spacing:var(--tracking-label);min-width:0}
+.breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);list-style:none;margin:0;padding:0}
+.breadcrumb li{display:inline-flex;align-items:center;gap:var(--space-2);min-width:0;white-space:nowrap}
+.breadcrumb li .ch{display:block;width:14px;height:14px;flex:none;transform:rotate(-90deg);color:inherit;text-shadow:none}
+.breadcrumb a{color:var(--text-secondary);transition:color var(--motion-fast);text-decoration:none}
+.breadcrumb a:hover,.breadcrumb a:focus-visible{color:var(--text-accent)}
+.breadcrumb [aria-current="page"]{color:var(--text-primary)}
+#dbody>.breadcrumb{margin-bottom:var(--space-4)}
+#view h1[tabindex="-1"]:focus{outline:none}

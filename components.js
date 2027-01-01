@@ -9,3 +9,7 @@ return `<i class="abw" style="--a:${k.a}"><svg class="ab" viewBox="0 0 48 48" ar
 const ci=c=>{const k=CATS[c];return k?`<i class="ci" style="--a:${k.a};--b:${k.b}" title="${c}">${k.i}</i>`:""};
 const ctag=c=>CATS[c]?`<span class="ct" style="--a:${CATS[c].a};--b:${CATS[c].b}">${ci(c)}<em>${c}</em></span>`:"";
 const skr=(r,i)=>`<button class="sk sl2" data-r="${i}">${AB(i,r.c)}<code class="slug">/${r.t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}</code><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><svg class="sar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 11h16v2H3zM15 7h2v2h-2zM17 9h2v2h-2zM17 13h2v2h-2zM15 15h2v2h-2z"/></svg></button>`;
+
+/* Canonical ACL pixel chevron, shared by directory rails and breadcrumbs. */
+const ACL_ICON_CHEVRON='<svg class="ch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 8h2v2h-2zM6 10h2v2h-2zM8 12h2v2h-2zM10 14h2v2h-2zM18 8h2v2h-2zM16 10h2v2h-2zM14 12h2v2h-2zM12 14h2v2h-2z"/></svg>';
+function aclBreadcrumb(items){return `<nav class="breadcrumb" aria-label="Breadcrumb"><ol>${items.map(([label,route],i)=>`<li>${i?ACL_ICON_CHEVRON:""}${route===null?`<span aria-current="page">${esc(label)}</span>`:`<a href="#${esc(route)}" data-breadcrumb-route="${esc(route)}">${esc(label)}</a>`}</li>`).join("")}</ol></nav>`}
