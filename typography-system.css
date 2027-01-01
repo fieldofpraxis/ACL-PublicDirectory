@@ -63,5 +63,5 @@ h1,h2,h3{text-wrap:balance}
 /* Decorative wordmark only: keep the responsive base size unless measured rail requires a smaller fit. */
 .fwide .fbig[data-type-role="wordmark"]{font-size:min(var(--type-wordmark),var(--wordmark-fit,var(--type-wordmark)))!important}
 
-/* Mobile wordmark is intentionally larger than its untrimmed viewport rail. */
+/* Mobile wordmark fits the measured content rail, filling but not exceeding it. */
 @media(max-width:700px){.fwide .fbig[data-type-role="wordmark"]{font-size:var(--wordmark-fit,var(--type-wordmark))!important}}
