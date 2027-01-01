@@ -48,3 +48,6 @@ h1,h2,h3{text-wrap:balance}
 
 :is([data-type-role="reading"],.type-role-reading,.fqa p,.faql details p,dialog p,.tc p){font-family:var(--sans)!important;font-size:var(--type-body)!important;font-weight:var(--weight-regular)!important;line-height:var(--leading-reading)!important;letter-spacing:var(--tracking-normal)!important}
 @media(max-width:700px){[data-type-role="hero"] .hrot b[data-long]{font-size:min(1em,var(--hero-long-fit))}}
+
+/* Decorative wordmark only: keep the responsive base size unless measured rail requires a smaller fit. */
+.fwide .fbig[data-type-role="wordmark"]{font-size:min(var(--type-wordmark),var(--wordmark-fit,var(--type-wordmark)))!important}

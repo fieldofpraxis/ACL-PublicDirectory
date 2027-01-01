@@ -30,4 +30,7 @@ const ACL_TYPE_ROLES=[
 function aclMarkTypography(root=document){
  for(const [role,sel] of ACL_TYPE_ROLES)for(const e of root.querySelectorAll(sel))if(!e.dataset.typeRole)e.dataset.typeRole=role
 }
-function aclObserveTypography(){aclMarkTypography();let q=false;new MutationObserver(()=>{if(!q){q=true;queueMicrotask(()=>{q=false;aclMarkTypography()})}}).observe(document.body,{childList:true,subtree:true})}
+function aclObserveTypography(){aclMarkTypography();aclFitFooterWordmark();let q=false;new MutationObserver(()=>{if(!q){q=true;queueMicrotask(()=>{q=false;aclMarkTypography()})}}).observe(document.body,{childList:true,subtree:true})}
+
+/* Actual decorative footer wordmark fits its available rail, never changes approved type family/weight. */
+function aclFitFooterWordmark(){const e=document.querySelector(".fbig");if(!e)return;const fit=()=>{const parent=e.parentElement,s=getComputedStyle(parent),available=parent.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);if(available<=0)return;e.style.removeProperty("--wordmark-fit");const r=document.createRange();r.selectNodeContents(e);const width=r.getBoundingClientRect().width,base=parseFloat(getComputedStyle(e).fontSize);if(width>available&&base>0)e.style.setProperty("--wordmark-fit",(Math.floor(base*(available-1)/width*100)/100)+"px")};fit();if("ResizeObserver" in window)new ResizeObserver(fit).observe(e.parentElement);document.fonts?.ready.then(fit);addEventListener("resize",fit)}

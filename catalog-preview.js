@@ -2,7 +2,7 @@
 (async function(){
  const frame=document.getElementById("control-source"),target=document.getElementById("control-inventory"),status=document.getElementById("coverage-status");
  if(!frame||!target)return;
- const delay=ms=>new Promise(r=>setTimeout(r,ms)),seen=new Map();let sourceError=false,detailExample=null,emptyExample=null,railExample=null,articleRailExample=null,breadcrumbExample=null;
+ const delay=ms=>new Promise(r=>setTimeout(r,ms)),seen=new Map();let sourceError=false,detailExample=null,emptyExample=null,railExample=null,articleRailExample=null,breadcrumbExample=null,footerExample=null;
  const routeReady=()=>delay(180);
  function visible(el){const r=el.getBoundingClientRect(),s=el.ownerDocument.defaultView.getComputedStyle(el);return r.width>0&&r.height>0&&s.visibility!=="hidden"&&s.display!=="none"&&!el.closest("[hidden],[aria-hidden=true]")}
  function signature(e){return e.dataset.control+"|"+e.tagName+"|"+(e.dataset.car||"")+"|"+(e.dataset.control==="logo-link"?(e.querySelector("img")?.currentSrc||""):"")+"|"+[...e.classList].filter(x=>!["on","act","open","hot"].includes(x)).join(".")}
@@ -32,7 +32,7 @@
  }
  try{
   await new Promise((resolve,reject)=>{frame.addEventListener("load",resolve,{once:true});setTimeout(()=>reject(Error("Portal timeout")),8000);frame.src="index.html"});
-  await routeReady();capture("Home");
+  await routeReady();capture("Home");footerExample=frame.contentDocument.querySelector(".fbot")?.cloneNode(true);
   const w=frame.contentWindow,d=frame.contentDocument;
   const navHost=document.getElementById("nav-layout-sample"),actualHeader=d.querySelector("#hdr");if(navHost&&actualHeader){const sample=actualHeader.cloneNode(true);sample.classList.add("sc");sample.querySelector("#mp")?.remove();sample.querySelectorAll(".ddp").forEach(x=>x.remove());sample.removeAttribute("id");sample.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));sample.inert=true;navHost.prepend(sample)}
   // Actual selected/hoverable variants appear only at relevant routes/states.
@@ -72,6 +72,7 @@
  status.textContent=sourceError?"Gagal membaca portal; jalankan melalui server lokal.":`${counts.variants} varian aktif · ${counts.examples} variasi markup nyata. Tercatat tetapi tidak tampil di portal aktif (legacy/conditional): ${missing.join(", ")||"tidak ada"}.`;
  const emptyHost=document.getElementById("actual-empty-specimen"),dialogHost=document.getElementById("catalog-dialog-host"),openButton=document.getElementById("open-catalog-dialog");if(emptyHost&&emptyExample)emptyHost.replaceChildren(emptyExample);if(dialogHost&&detailExample&&openButton){detailExample.removeAttribute("open");dialogHost.replaceChildren(detailExample);openButton.addEventListener("click",()=>detailExample.showModal());detailExample.querySelector("#close")?.addEventListener("click",()=>detailExample.close());detailExample.addEventListener("click",e=>{if(e.target===detailExample)detailExample.close()})}
  const railHost=document.getElementById("rail-live-sample");if(railHost&&railExample){railExample.querySelector(".facet-scroll")?.removeAttribute("data-rail-ready");railExample.classList.add("rail-preview");railHost.replaceChildren(railExample);railHost.classList.add("cdir");aclInitCategoryRails(railHost);railExample.addEventListener("click",e=>{const b=e.target.closest(".cdi");if(b){b.classList.toggle("on");b.setAttribute("aria-pressed",String(b.classList.contains("on")))}})}
+ const footerHost=document.getElementById("footer-legal-sample");if(footerHost&&footerExample){footerExample.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));footerHost.replaceChildren(footerExample);footerHost.classList.add("fwide");footerExample.querySelector("button")?.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}))}
  const crumbHost=document.getElementById("breadcrumb-live-sample");if(crumbHost&&breadcrumbExample){breadcrumbExample.querySelectorAll("a[data-breadcrumb-route]").forEach(a=>a.href="index.html#"+a.dataset.breadcrumbRoute);crumbHost.replaceChildren(breadcrumbExample)}
  const articleHost=document.getElementById("article-rail-live-sample");if(articleHost&&articleRailExample){articleRailExample.querySelectorAll(".facet-scroll").forEach(x=>x.removeAttribute("data-rail-ready"));articleHost.replaceChildren(articleRailExample);articleHost.classList.add("cdir");aclInitCategoryRails(articleHost);articleHost.addEventListener("click",e=>{const b=e.target.closest(".cdi");if(b){b.classList.toggle("on");b.setAttribute("aria-pressed",String(b.classList.contains("on")))}})}
  window.ACL_CATALOG_AUDIT=counts;frame.remove();

@@ -1486,3 +1486,13 @@ body:not(.onsub) footer{margin-top:var(--section-gap)}
 .breadcrumb [aria-current="page"]{color:var(--text-primary)}
 #dbody>.breadcrumb{margin-bottom:var(--space-4)}
 #view h1[tabindex="-1"]:focus{outline:none}
+
+/* Functional footer rows share the canonical content rail; expressive gradient/wordmark stay full bleed. */
+.fwide .fwrap,.fwide .fbot{width:100%;max-width:calc(var(--layout-max) - 2 * var(--layout-inset));margin-inline:auto}
+.fwide .flg{align-self:flex-start;display:inline-flex;width:max-content;max-width:100%}
+.fwide .fbig{max-width:none;white-space:nowrap;text-wrap:initial;overflow-wrap:normal;margin-bottom:var(--space-5)!important}
+.fwide .fbot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--grid-gap);padding-block:var(--space-4) var(--space-5)}
+.fwide .footer-copyright{text-align:left;text-wrap:balance}
+.fwide .fbot .btn{justify-self:center}
+.fwide .footer-credit{text-align:right;text-wrap:balance;justify-self:end}
+@media(max-width:700px){.fwide .fbig{margin-bottom:var(--space-4)!important}.fwide .fbot{grid-template-columns:1fr;justify-items:center;gap:var(--space-3)}.fwide .footer-copyright,.fwide .footer-credit{text-align:center;justify-self:center}}
