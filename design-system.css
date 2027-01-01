@@ -1487,6 +1487,9 @@ body:not(.onsub) footer{margin-top:var(--section-gap)}
 #dbody>.breadcrumb{margin-bottom:var(--space-4)}
 #view h1[tabindex="-1"]:focus{outline:none}
 
+/* Make narrow text-bearing cards use their existing padding; no smaller type. */
+@media(max-width:1180px) and (min-width:621px){.car.sk3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.fres .car>*{flex-basis:82%}.car.sk3 .sk.sl2,#rgrid .sk.sl2{column-gap:var(--space-3);padding-inline:var(--space-2)!important}.fres .fvb{margin-inline:0}.fres .abig h3,.fres .abig p,.fres .abig .amt,.fres .abig .alk{margin-inline:0!important}}
 /* Functional footer rows share the canonical content rail; expressive gradient/wordmark stay full bleed. */
 .fwide .fwrap,.fwide .fbot{width:100%;max-width:calc(var(--layout-max) - 2 * var(--layout-inset));margin-inline:auto}
 .fwide .flg{align-self:flex-start;display:inline-flex;width:max-content;max-width:100%}
@@ -1496,3 +1499,6 @@ body:not(.onsub) footer{margin-top:var(--section-gap)}
 .fwide .fbot .btn{justify-self:center}
 .fwide .footer-credit{text-align:right;text-wrap:balance;justify-self:end}
 @media(max-width:700px){.fwide .fbig{margin-bottom:var(--space-4)!important}.fwide .fbot{grid-template-columns:1fr;justify-items:center;gap:var(--space-3)}.fwide .footer-copyright,.fwide .footer-credit{text-align:center;justify-self:center}}
+/* Near the two-column Resources breakpoint, keep the text track wide enough
+   for full technical names; only remove redundant 4px edge padding. */
+@media(min-width:761px) and (max-width:820px){#rgrid .sk.sl2{padding-inline:var(--space-2)!important}}

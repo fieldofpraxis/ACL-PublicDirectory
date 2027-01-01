@@ -49,5 +49,16 @@ h1,h2,h3{text-wrap:balance}
 :is([data-type-role="reading"],.type-role-reading,.fqa p,.faql details p,dialog p,.tc p){font-family:var(--sans)!important;font-size:var(--type-body)!important;font-weight:var(--weight-regular)!important;line-height:var(--leading-reading)!important;letter-spacing:var(--tracking-normal)!important}
 @media(max-width:700px){[data-type-role="hero"] .hrot b[data-long]{font-size:min(1em,var(--hero-long-fit))}}
 
+/* Short display and supporting copy use measured balanced wrapping; longer reading uses pretty. */
+[data-type-role].acl-wrap-target{text-wrap:balance}
+[data-type-role="reading"].acl-wrap-target{text-wrap:pretty}
+.acl-wrap-target .acl-copy-run{min-width:0;text-wrap:balance;flex:1 1 auto}
+.acl-phrase,.acl-tail-group{display:inline-block;max-inline-size:100%;white-space:normal;text-wrap:balance;overflow-wrap:normal;vertical-align:baseline}
+/* Catalog specimen uses actual same semantic chunks. */
+.type-role-body .acl-phrase{max-inline-size:100%}
+
+/* Semantic groups are strictly typographically transparent, even in legacy .ddi/.result-item span selectors. */
+[class].acl-phrase,[class].acl-tail-group{display:inline-block!important;font:inherit!important;letter-spacing:inherit!important;color:inherit!important;margin:0!important;padding:0!important;text-transform:inherit!important;line-height:inherit!important;max-inline-size:100%;vertical-align:baseline}
+
 /* Decorative wordmark only: keep the responsive base size unless measured rail requires a smaller fit. */
 .fwide .fbig[data-type-role="wordmark"]{font-size:min(var(--type-wordmark),var(--wordmark-fit,var(--type-wordmark)))!important}

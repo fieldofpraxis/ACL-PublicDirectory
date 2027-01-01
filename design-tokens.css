@@ -16,6 +16,7 @@
 /* Responsive layout scale: equal relationships share named tokens, not page-specific values. */
 @media(max-width:1023px){:root{--layout-inset:32px;--grid-gap:20px;--section-gap:72px;--stack-gap:24px;--heading-gap:24px;--page-top:32px;--media-columns:2;--skill-row-min:120px;--skill-row-pad:18px;--hero-pad-top:88px;--hero-pad-bottom:100px;--hero-min:0px}}
 @media(max-width:700px){:root{--layout-inset:18px;--grid-gap:16px;--section-gap:56px;--stack-gap:20px;--heading-gap:20px;--cluster-gap:8px;--page-top:24px;--skill-columns:1;--skill-row-min:116px;--skill-row-pad:16px;--hero-pad-top:72px;--hero-pad-bottom:96px;--hero-inline:8px;--hero-gap:22px;--hero-min:0px}}
+@media(max-width:760px){:root{--skill-columns:1}}
 @media(max-width:560px){:root{--media-columns:1}}
 
 /* Canonical type scale: compact semantic steps; distinct expressive displays. */
